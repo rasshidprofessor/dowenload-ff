@@ -1,0 +1,6 @@
+text freefirwefrom mitmproxy import http
+
+def request(flow: http.HTTPFlow):
+    if "core-cvs.freefiremobile.com" in flow.request.pretty_url:
+        flow.request.host = "SEU_IP_LOCAL"
+        flow.request.port = 80
